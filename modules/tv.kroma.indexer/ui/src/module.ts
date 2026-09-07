@@ -6,7 +6,7 @@ import { lazy } from 'react';
 // Indexers admin page into the Acquisition sidebar group; the paired
 // IndexersModule ServerModule gates its admin routes, so disabling
 // the module removes the page and its routes together.
-export const indexerModule = defineModule({
+const indexerModule = defineModule({
   pages: [
     {
       path: 'indexers',
@@ -20,3 +20,5 @@ export const indexerModule = defineModule({
     },
   ],
 });
+
+export default indexerModule;

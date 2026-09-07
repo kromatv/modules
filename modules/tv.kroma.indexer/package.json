@@ -1,28 +1,28 @@
 {
-  "name": "@kroma/module-remote",
+  "name": "@kroma/module-indexer",
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "description": "KROMA Remote access module (frontend half): the Remote access admin page (share URL + managed Cloudflare Tunnel). Paired with the RemoteModule ServerModule via the shared module.json.",
+  "description": "KROMA Indexers module (frontend half): the Indexers admin page. Paired with the kroma-indexer backend at ../server via the shared module.json.",
   "author": "KROMA",
   "license": "GPL-2.0-or-later",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/maxscharwath/kroma.git",
-    "directory": "modules/tv.kroma.remote/ui"
+    "directory": "modules/tv.kroma.indexer"
   },
   "exports": {
-    ".": "./src/index.ts",
-    "./schemas": "./src/schemas.ts"
+    ".": "./ui/src/module.ts",
+    "./schemas": "./ui/src/schemas.ts"
   },
   "scripts": {
-    "typecheck": "tsc --noEmit",
-    "build": "tsc --noEmit"
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@kroma/module-sdk": "workspace:*",
     "@kroma/ui": "workspace:*",
     "@tabler/icons-react": "^3.46.0",
+    "react-call": "^2.0.2",
     "zod": "^4.5.4"
   },
   "peerDependencies": {

@@ -1,32 +1,33 @@
 {
-  "name": "@kroma/module-acquisition",
+  "name": "@kroma/module-torrents",
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "description": "KROMA Acquisition module (frontend half): the acquisition settings page. A settings-view module (no dedicated backend routes).",
+  "description": "KROMA Downloads module (frontend half): the Downloads admin page (live queue + download-clients). Paired with the kroma-torrent backend at ../server via the shared module.json.",
   "author": "KROMA",
   "license": "GPL-2.0-or-later",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/maxscharwath/kroma.git",
-    "directory": "modules/tv.kroma.acquisition/ui"
+    "directory": "modules/tv.kroma.torrents"
   },
   "exports": {
-    ".": "./src/index.ts",
-    "./api": "./src/api.ts",
-    "./schemas": "./src/schemas.ts"
+    ".": "./ui/src/module.ts",
+    "./schemas": "./ui/src/schemas.ts"
   },
   "scripts": {
-    "typecheck": "tsc --noEmit",
-    "build": "tsc --noEmit"
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@kroma/client": "workspace:*",
-    "@kroma/core": "workspace:*",
+    "@kroma/module-acquisition": "workspace:*",
     "@kroma/module-sdk": "workspace:*",
+    "@kroma/module-vpn": "workspace:*",
     "@kroma/ui": "workspace:*",
+    "@tabler/icons-react": "^3.46.0",
     "@tanstack/react-query": "^5.101.4",
     "@tanstack/react-router": "^1.170.29",
+    "react-call": "^2.0.2",
     "zod": "^4.5.4"
   },
   "peerDependencies": {

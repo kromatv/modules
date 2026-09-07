@@ -7,7 +7,7 @@ import { lazy } from 'react';
 // queue + download-clients section) into the Acquisition sidebar group, and the
 // per-episode progress bar on the core request page; disabling the module
 // removes the page, the bar, and 404s its backend routes together.
-export const torrentsModule = defineModule({
+const torrentsModule = defineModule({
   pages: [
     {
       path: 'downloads',
@@ -34,3 +34,5 @@ export const torrentsModule = defineModule({
     },
   ],
 });
+
+export default torrentsModule;

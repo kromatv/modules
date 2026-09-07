@@ -5,7 +5,7 @@ import { lazy } from 'react';
 // page into the System sidebar group; the paired RemoteModule ServerModule gates
 // its admin routes, so disabling the module removes the page and its
 // routes together.
-export const remoteModule = defineModule({
+const remoteModule = defineModule({
   pages: [
     {
       path: 'remote',
@@ -14,3 +14,5 @@ export const remoteModule = defineModule({
     },
   ],
 });
+
+export default remoteModule;

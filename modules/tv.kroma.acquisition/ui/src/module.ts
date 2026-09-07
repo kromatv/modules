@@ -5,7 +5,7 @@ import { lazy } from 'react';
 // half of the core's request page, contributed through the `requests.detail`
 // slot. The console renders the slot by name and never imports this package;
 // disabling the module takes the nav, the page AND the search panel with it.
-export const acquisitionModule = defineModule({
+const acquisitionModule = defineModule({
   pages: [
     {
       path: 'acquisition',
@@ -27,3 +27,5 @@ export const acquisitionModule = defineModule({
     },
   ],
 });
+
+export default acquisitionModule;

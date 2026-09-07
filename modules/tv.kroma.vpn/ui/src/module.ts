@@ -5,7 +5,7 @@ import { lazy } from 'react';
 // Acquisition sidebar group; the paired VpnModule ServerModule owns the routes +
 // the WireGuard bridge lifecycle, so disabling the module stops the bridge and
 // removes the page + routes together.
-export const vpnModule = defineModule({
+const vpnModule = defineModule({
   pages: [
     {
       path: 'vpn',
@@ -14,3 +14,5 @@ export const vpnModule = defineModule({
     },
   ],
 });
+
+export default vpnModule;
