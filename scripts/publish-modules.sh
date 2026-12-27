@@ -57,6 +57,7 @@ done
 # The catalog last, and always: even a run that published no module refreshes it,
 # because a module carried forward or newly absent still changes what it says.
 if ! gh release view modules >/dev/null 2>&1; then
+  # shellcheck disable=SC2016
   gh release create modules \
     --target "$SHA" \
     --title 'Module registry' \
