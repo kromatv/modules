@@ -1,9 +1,10 @@
 name: SDK
 
 # Every morning, moves the repository to the newest release of @kromatv/sdk and
-# opens a pull request that says what changed. CI runs every module on it, and it
-# is merged like any other. Run it by hand with `canary` to take the SDK built
-# from the last change on kromatv/kroma.
+# opens a pull request that says what changed. GitHub holds the checks of a pull
+# request a workflow opened until a person selects "Approve workflows to run" on
+# it, and then it is merged like any other. Run it by hand with `canary` to take
+# the SDK built from the last change on kromatv/kroma.
 
 on:
   schedule:
@@ -57,7 +58,6 @@ jobs:
     if: needs.upgrade.outputs.version != ''
     runs-on: ubuntu-latest
     permissions:
-      actions: write
       contents: write
       pull-requests: write
     timeout-minutes: 5
