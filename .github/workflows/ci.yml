@@ -49,7 +49,7 @@ jobs:
       - run: cargo --version
       # Every module builds into target/kmod, which belongs to no one cargo
       # workspace, so the directory is kept whole.
-      - uses: Swatinem/rust-cache@df37377b3192c40600c03a34012e0a8131f55926 # v2
+      - uses: Swatinem/rust-cache@770a4141d216c808f6a0edd5ce7e70f2a7731e2f # v2
         with:
           workspaces: modules/lib
           cache-directories: ${{ github.workspace }}/target/kmod
@@ -73,7 +73,7 @@ jobs:
           no-cache: true
       - run: bun install --frozen-lockfile
       - run: cargo --version
-      - uses: Swatinem/rust-cache@df37377b3192c40600c03a34012e0a8131f55926 # v2
+      - uses: Swatinem/rust-cache@770a4141d216c808f6a0edd5ce7e70f2a7731e2f # v2
         with:
           workspaces: modules/lib
           cache-directories: ${{ github.workspace }}/target/kmod
@@ -96,7 +96,7 @@ jobs:
           no-cache: true
       - run: bun install --frozen-lockfile
       - run: cargo --version
-      - uses: Swatinem/rust-cache@df37377b3192c40600c03a34012e0a8131f55926 # v2
+      - uses: Swatinem/rust-cache@770a4141d216c808f6a0edd5ce7e70f2a7731e2f # v2
         with:
           workspaces: modules/lib
           cache-directories: ${{ github.workspace }}/target/kmod
