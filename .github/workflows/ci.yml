@@ -75,11 +75,31 @@ jobs:
           key: components
           save-if: ${{ github.ref == 'refs/heads/main' }}
       - run: bun run test:component
+
+  audit:
+    name: Module audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
+        with:
+          bun-version-file: .bun-version
+          no-cache: true
+      - run: bun install --frozen-lockfile
+      - run: cargo --version
+      - uses: Swatinem/rust-cache@df37377b3192c40600c03a34012e0a8131f55926 # v2
+        with:
+          workspaces: . -> target/kmod
+          key: audit
+          save-if: ${{ github.ref == 'refs/heads/main' }}
       - run: bun run audit
 
   required:
     name: Required
-    needs: [pages, rust, components]
+    needs: [pages, rust, components, audit]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 5
