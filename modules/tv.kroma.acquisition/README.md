@@ -24,4 +24,4 @@ requester needs, and write on `requests`, `wanted`, `monitored` and
 `acq_file_tmdb`.
 
 Layout: `server/` (backend crate), `ui/` (frontend), `locales/` (i18n),
-`module.json` (manifest). See `modules/README.md` for the module authoring guide.
+`module.json` (manifest). See [`docs/modules`](https://github.com/kromatv/kroma/tree/main/docs/modules) for the module authoring guide.

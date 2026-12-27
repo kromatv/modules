@@ -9,7 +9,7 @@ description = "Native Cardigann indexer engine: runs Jackett/Prowlarr YAML defin
 license = "AGPL-3.0-or-later"
 
 [dependencies]
-kroma = { path = "../../../server/crates/kroma", features = ["storage"] }
+kroma = { path = "../../../node_modules/@kromatv/sdk/rust/kroma", features = ["storage"] }
 anyhow = "1"
 tracing = "0.1"
 serde = { version = "1", features = ["derive"] }
@@ -29,7 +29,7 @@ default = []
 xpath = ["dep:libxml"]
 
 [dev-dependencies]
-kroma = { path = "../../../server/crates/kroma", features = ["testing"] }
+kroma = { path = "../../../node_modules/@kromatv/sdk/rust/kroma", features = ["testing"] }
 tower = { version = "0.5", features = ["util"] }
 
 [target.'cfg(not(target_family = "wasm"))'.dependencies]
@@ -42,7 +42,7 @@ libxml = { version = "0.3", optional = true }
 [target.'cfg(target_family = "wasm")'.dependencies]
 # The same `rusqlite` API with no SQLite in the component: every statement goes
 # to the host. `lib.rs` names it `rusqlite` on this target.
-kroma-sqlite-guest = { path = "../../../server/crates/kroma-sqlite-guest" }
+kroma-sqlite-guest = { path = "../../../node_modules/@kromatv/sdk/rust/kroma-sqlite-guest" }
 
 [profile.dev]
 debug = false

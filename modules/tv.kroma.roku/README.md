@@ -12,4 +12,4 @@ The console page (`ui/`) lists the boxes, takes the developer password once, and
 
 The owner enables developer mode on the box once, with the remote: Home three times, Up twice, Right, Left, Right, Left, Right. The box shows its address and asks for a password; that password is what the console page stores.
 
-Layout: `server/` (backend crate), `channel/` (BrightScript), `ui/` (frontend), `locales/` (i18n), `module.json` (manifest). See `modules/README.md` for the module authoring guide.
+Layout: `server/` (backend crate), `channel/` (BrightScript), `ui/` (frontend), `locales/` (i18n), `module.json` (manifest). See [`docs/modules`](https://github.com/kromatv/kroma/tree/main/docs/modules) for the module authoring guide.

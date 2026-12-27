@@ -55,7 +55,7 @@
   },
   "author": "KROMA",
   "license": "AGPL-3.0-or-later",
-  "repository": "https://github.com/kromatv/kroma/tree/main/modules/tv.kroma.roku",
+  "repository": "https://github.com/kromatv/modules/tree/main/modules/tv.kroma.roku",
   "homepage": "https://modules.kroma.tv/module/tv.kroma.roku",
   "category": "devices",
   "engines": {

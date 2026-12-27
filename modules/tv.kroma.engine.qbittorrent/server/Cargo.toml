@@ -9,13 +9,13 @@ description = "KROMA qBittorrent download engine: a module answering the downloa
 license = "AGPL-3.0-or-later"
 
 [dependencies]
-kroma = { path = "../../../server/crates/kroma" }
+kroma = { path = "../../../node_modules/@kromatv/sdk/rust/kroma" }
 anyhow = "1"
 serde_json = "1"
 base64 = "0.22"
 
 [dev-dependencies]
-kroma = { path = "../../../server/crates/kroma", features = ["testing"] }
+kroma = { path = "../../../node_modules/@kromatv/sdk/rust/kroma", features = ["testing"] }
 
 [profile.dev]
 debug = false

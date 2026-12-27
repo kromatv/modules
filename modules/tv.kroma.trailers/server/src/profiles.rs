@@ -13,7 +13,7 @@ const REFRESH_EVERY: Duration = Duration::from_secs(24 * 60 * 60);
 const RETRY_AFTER: Duration = Duration::from_secs(10 * 60);
 
 pub(crate) const REMOTE: &str =
-    "https://raw.githubusercontent.com/kromatv/kroma/main/modules/tv.kroma.trailers/clients.json";
+    "https://raw.githubusercontent.com/kromatv/modules/main/modules/tv.kroma.trailers/clients.json";
 
 #[derive(Debug, Clone, PartialEq, Deserialize)]
 #[serde(rename_all = "camelCase")]

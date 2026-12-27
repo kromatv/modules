@@ -1,5 +1,5 @@
 {
-  "extends": "../../tsconfig.base.json",
+  "extends": "@kromatv/sdk/tsconfig",
   "compilerOptions": {
     "noEmit": true,
     "types": ["react"]

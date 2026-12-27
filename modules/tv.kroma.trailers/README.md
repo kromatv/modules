@@ -13,7 +13,7 @@ original), calls `fetch`, copies the finished file into `<data>/trailers` with
 keeps playing from that cache whatever YouTube does next.
 
 Layout: `server/` (the crate), `clients.json` (the YouTube clients it presents
-as), `module.json` (manifest). See `modules/README.md` for the authoring guide.
+as), `module.json` (manifest). See [`docs/modules`](https://github.com/kromatv/kroma/tree/main/docs/modules) for the authoring guide.
 
 ## How a fetch works
 

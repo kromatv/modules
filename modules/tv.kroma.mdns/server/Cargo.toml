@@ -9,10 +9,10 @@ description = "mDNS / DNS-SD advertising so LAN clients can auto-discover the se
 license = "AGPL-3.0-or-later"
 
 [dependencies]
-kroma = { path = "../../../server/crates/kroma" }
+kroma = { path = "../../../node_modules/@kromatv/sdk/rust/kroma" }
 
 [dev-dependencies]
-kroma = { path = "../../../server/crates/kroma", features = ["testing"] }
+kroma = { path = "../../../node_modules/@kromatv/sdk/rust/kroma", features = ["testing"] }
 
 [profile.dev]
 debug = false

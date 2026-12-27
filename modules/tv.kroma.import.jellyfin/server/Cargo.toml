@@ -9,14 +9,14 @@ description = "KROMA Jellyfin importer: a module answering the importer point by
 license = "AGPL-3.0-or-later"
 
 [dependencies]
-kroma = { path = "../../../server/crates/kroma", features = ["storage"] }
+kroma = { path = "../../../node_modules/@kromatv/sdk/rust/kroma", features = ["storage"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 anyhow = "1"
 kroma-lan-probe = { path = "../../lib/lan-probe" }
 
 [dev-dependencies]
-kroma = { path = "../../../server/crates/kroma", features = ["testing"] }
+kroma = { path = "../../../node_modules/@kromatv/sdk/rust/kroma", features = ["testing"] }
 
 [profile.dev]
 debug = false

@@ -19,7 +19,7 @@ features = ["semantic"]
 semantic = ["dep:candle-core", "dep:candle-nn", "dep:candle-transformers", "dep:tokenizers", "dep:kroma-weights"]
 
 [dependencies]
-kroma = { path = "../../../server/crates/kroma" }
+kroma = { path = "../../../node_modules/@kromatv/sdk/rust/kroma" }
 anyhow = "1"
 serde_json = "1"
 tracing = "0.1"
@@ -37,7 +37,7 @@ candle-nn = { version = "0.11", default-features = false, features = ["metal"], 
 candle-transformers = { version = "0.11", default-features = false, features = ["metal"], optional = true }
 
 [dev-dependencies]
-kroma = { path = "../../../server/crates/kroma", features = ["testing"] }
+kroma = { path = "../../../node_modules/@kromatv/sdk/rust/kroma", features = ["testing"] }
 
 [profile.dev]
 debug = false

@@ -99,7 +99,7 @@
   },
   "author": "KROMA",
   "license": "AGPL-3.0-or-later",
-  "repository": "https://github.com/kromatv/kroma/tree/main/modules/tv.kroma.acquisition",
+  "repository": "https://github.com/kromatv/modules/tree/main/modules/tv.kroma.acquisition",
   "homepage": "https://modules.kroma.tv/module/tv.kroma.acquisition",
   "category": "downloads",
   "engines": {

@@ -3,13 +3,13 @@
 Brings a household over from a Plex Media Server. The module answers the core's
 `importer` point: it signs in to plex.tv, reads one of the account's servers,
 and describes what it found. The core decides what each thing becomes and does
-every write. See [RFC 719](../../docs/rfcs/719-guided-setup-and-import.md) and
-[the contract](../../docs/modules/importer-point.md).
+every write. See [RFC 719](https://github.com/kromatv/kroma/blob/main/docs/rfcs/719-guided-setup-and-import.md) and
+[the contract](https://github.com/kromatv/kroma/blob/main/docs/modules/importer-point.md).
 
 Layout: `server/` is the crate, `server/fixtures/` the Plex answers its tests
 run against, `module.json` the manifest, `audit.json` what `kroma audit` asks
 it. Every Plex call the code makes is in
-[`docs/reference/plex-api.md`](../../docs/reference/plex-api.md), with its
+[`docs/reference/plex-api.md`](https://github.com/kromatv/kroma/blob/main/docs/reference/plex-api.md), with its
 source.
 
 ## What it reads

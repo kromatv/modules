@@ -28,7 +28,7 @@ accelerate = ["local", "candle-core/accelerate", "candle-nn/accelerate", "candle
 [dependencies]
 # `storage`: the progress channel is a core table this module holds a grant on
 # (see `storage` in module.json).
-kroma = { path = "../../../server/crates/kroma", features = ["storage"] }
+kroma = { path = "../../../node_modules/@kromatv/sdk/rust/kroma", features = ["storage"] }
 anyhow = "1"
 serde_json = "1"
 tracing = { version = "0.1", optional = true }
@@ -47,10 +47,10 @@ candle-nn = { version = "0.11", default-features = false, features = ["metal"], 
 candle-transformers = { version = "0.11", default-features = false, features = ["metal"], optional = true }
 
 [dev-dependencies]
-kroma = { path = "../../../server/crates/kroma", features = ["testing"] }
+kroma = { path = "../../../node_modules/@kromatv/sdk/rust/kroma", features = ["testing"] }
 # `core` for the grant test: it prepares its statements against the core
 # schema, not a copy of the two columns it reaches.
-kroma-module-sdk = { path = "../../../server/crates/kroma-module-sdk", features = ["core"] }
+kroma-module-sdk = { path = "../../../node_modules/@kromatv/sdk/rust/kroma-module-sdk", features = ["core"] }
 
 [profile.dev]
 debug = false

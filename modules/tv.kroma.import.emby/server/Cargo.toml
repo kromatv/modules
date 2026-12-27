@@ -9,11 +9,11 @@ description = "KROMA Emby importer: a module answering the importer point by rea
 license = "AGPL-3.0-or-later"
 
 [dependencies]
-kroma = { path = "../../../server/crates/kroma", features = ["storage"] }
+kroma = { path = "../../../node_modules/@kromatv/sdk/rust/kroma", features = ["storage"] }
 kroma-import-jellyfin = { path = "../../tv.kroma.import.jellyfin/server" }
 
 [dev-dependencies]
-kroma = { path = "../../../server/crates/kroma", features = ["testing"] }
+kroma = { path = "../../../node_modules/@kromatv/sdk/rust/kroma", features = ["testing"] }
 
 [profile.dev]
 debug = false

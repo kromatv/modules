@@ -107,7 +107,7 @@
   "screenshots": ["https://modules.kroma.tv/screenshots/tv.kroma.torrents/queue-en.webp"],
   "author": "KROMA",
   "license": "AGPL-3.0-or-later",
-  "repository": "https://github.com/kromatv/kroma/tree/main/modules/tv.kroma.torrents",
+  "repository": "https://github.com/kromatv/modules/tree/main/modules/tv.kroma.torrents",
   "homepage": "https://modules.kroma.tv/module/tv.kroma.torrents",
   "category": "downloads",
   "engines": {

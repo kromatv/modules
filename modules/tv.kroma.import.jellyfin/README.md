@@ -6,8 +6,8 @@ it finds. The core decides what each thing becomes and does every write, so the
 module holds no account, no library and no watch state of KROMA.
 
 Layout: `server/` (the crate), `module.json` (manifest), `audit.json` (what
-`kroma audit` asks of it). See `modules/README.md` for the authoring guide, and
-[the point's contract](../../docs/modules/importer-point.md).
+`kroma audit` asks of it). See [`docs/modules`](https://github.com/kromatv/kroma/tree/main/docs/modules) for the authoring guide, and
+[the point's contract](https://github.com/kromatv/kroma/blob/main/docs/modules/importer-point.md).
 
 ## What it reads
 
@@ -22,7 +22,7 @@ Layout: `server/` (the crate), `module.json` (manifest), `audit.json` (what
 | `forget` | nothing | nothing: the sign-in is deleted here |
 
 Every endpoint, with the fields read and the source of each fact, is in
-[`docs/reference/jellyfin-api.md`](../../docs/reference/jellyfin-api.md).
+[`docs/reference/jellyfin-api.md`](https://github.com/kromatv/kroma/blob/main/docs/reference/jellyfin-api.md).
 
 ## It only reads
 

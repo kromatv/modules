@@ -70,7 +70,7 @@ module keeps the television with the bridge and reads the rooms through it. A
 rule plays through the television that plays the title when it is open, and
 through the one the bridge was paired through otherwise. The key pinned at
 pairing refuses a bridge of another home either way. See
-[`docs/modules/television-network.md`](../../docs/modules/television-network.md).
+[`docs/modules/television-network.md`](https://github.com/kromatv/kroma/blob/main/docs/modules/television-network.md).
 
 A rule says what a room's lights do at one moment of a title: recall one of
 the bridge's scenes, or set a brightness, 0 for off, over some seconds. The
@@ -112,4 +112,4 @@ in.
 
 Layout: `server/` (the component, `kroma-lights`), `ui/` (the page),
 `locales/` (its strings), `migrations/` (its database), `module.json`. See
-[`modules/README.md`](../README.md).
+[`docs/modules`](https://github.com/kromatv/kroma/tree/main/docs/modules).

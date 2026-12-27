@@ -55,7 +55,7 @@
   },
   "author": "KROMA",
   "license": "AGPL-3.0-or-later",
-  "repository": "https://github.com/kromatv/kroma/tree/main/modules/tv.kroma.import.plex",
+  "repository": "https://github.com/kromatv/modules/tree/main/modules/tv.kroma.import.plex",
   "homepage": "https://modules.kroma.tv/module/tv.kroma.import.plex",
   "category": "migration",
   "engines": {

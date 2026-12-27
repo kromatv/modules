@@ -85,7 +85,7 @@
   },
   "author": "KROMA",
   "license": "AGPL-3.0-or-later",
-  "repository": "https://github.com/kromatv/kroma/tree/main/modules/tv.kroma.trailers",
+  "repository": "https://github.com/kromatv/modules/tree/main/modules/tv.kroma.trailers",
   "homepage": "https://modules.kroma.tv/module/tv.kroma.trailers",
   "category": "playback",
   "component": {

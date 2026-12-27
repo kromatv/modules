@@ -17,5 +17,5 @@ API key, categories, and the proxy to take when indexers go through the VPN.
 
 Layout: `server/` (Rust backend), `module.json` (manifest), and
 `points/tv.kroma.indexer.json`, the pinned contract `server/src/port.rs`
-answers and `port/tests/conformance.rs` checks. See `modules/README.md` for the
+answers and `port/tests/conformance.rs` checks. See [`docs/modules`](https://github.com/kromatv/kroma/tree/main/docs/modules) for the
 module authoring guide.

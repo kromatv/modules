@@ -55,7 +55,7 @@
   },
   "author": "KROMA",
   "license": "AGPL-3.0-or-later",
-  "repository": "https://github.com/kromatv/kroma/tree/main/modules/tv.kroma.engine.qbittorrent",
+  "repository": "https://github.com/kromatv/modules/tree/main/modules/tv.kroma.engine.qbittorrent",
   "homepage": "https://modules.kroma.tv/module/tv.kroma.engine.qbittorrent",
   "category": "downloads",
   "engines": {

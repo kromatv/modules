@@ -3,7 +3,7 @@
 Lists the films and episodes everyone has finished, and removes the ones an
 admin confirms. A rule per library says how many days a title stays after
 anyone last watched it. What the rules match, what is always kept and what
-happens to a removed file is [the spec](../../docs/spec/modules/cleanup.md).
+happens to a removed file is [the spec](https://github.com/kromatv/kroma/blob/main/docs/spec/modules/cleanup.md).
 
 Nothing goes without a confirmation, and nothing is deleted at once: the files
 wait in the recycle bin the server's settings name, the one the files an upgrade

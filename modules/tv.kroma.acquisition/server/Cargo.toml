@@ -9,8 +9,8 @@ description = "The acquisition vertical: interactive/manual search, release scor
 license = "AGPL-3.0-or-later"
 
 [dependencies]
-kroma = { path = "../../../server/crates/kroma", features = ["storage"] }
-kroma-module-sdk = { path = "../../../server/crates/kroma-module-sdk", features = ["requests"] }
+kroma = { path = "../../../node_modules/@kromatv/sdk/rust/kroma", features = ["storage"] }
+kroma-module-sdk = { path = "../../../node_modules/@kromatv/sdk/rust/kroma-module-sdk", features = ["requests"] }
 # The shared libraries, linked rather than reached over a point: naming renders
 # one path per imported file and the release parser scores every release of every
 # search, so a localhost round trip per call would be slower than the code it
@@ -25,7 +25,7 @@ tracing = "0.1"
 walkdir = "2"
 
 [dev-dependencies]
-kroma = { path = "../../../server/crates/kroma", features = ["testing"] }
+kroma = { path = "../../../node_modules/@kromatv/sdk/rust/kroma", features = ["testing"] }
 tokio = { version = "1", features = ["macros", "rt", "sync"] }
 tower = "0.5"
 
@@ -33,7 +33,7 @@ tower = "0.5"
 rusqlite = { version = "0.40", features = ["bundled"] }
 
 [target.'cfg(target_family = "wasm")'.dependencies]
-kroma-sqlite-guest = { path = "../../../server/crates/kroma-sqlite-guest" }
+kroma-sqlite-guest = { path = "../../../node_modules/@kromatv/sdk/rust/kroma-sqlite-guest" }
 
 [profile.dev]
 debug = false

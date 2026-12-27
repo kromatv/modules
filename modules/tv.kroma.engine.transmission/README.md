@@ -26,4 +26,4 @@ Transmission's 409 handshake and replays the refused call once.
 
 Layout: `server/` (backend crate), `module.json` (manifest), and
 `points/tv.kroma.torrents.json`, the pinned contract `server/src/port.rs`
-answers and `port/tests/conformance.rs` checks. See `modules/README.md` for the guide.
+answers and `port/tests/conformance.rs` checks. See [`docs/modules`](https://github.com/kromatv/kroma/tree/main/docs/modules) for the guide.

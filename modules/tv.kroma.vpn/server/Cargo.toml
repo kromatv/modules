@@ -9,7 +9,7 @@ description = "KROMA VPN module (backend): the managed WireGuard-to-SOCKS5 bridg
 license = "AGPL-3.0-or-later"
 
 [dependencies]
-kroma = { path = "../../../server/crates/kroma" }
+kroma = { path = "../../../node_modules/@kromatv/sdk/rust/kroma" }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 tracing = "0.1"
@@ -18,7 +18,7 @@ x25519-dalek = { version = "3", features = ["static_secrets"] }
 base64 = "0.22"
 
 [dev-dependencies]
-kroma = { path = "../../../server/crates/kroma", features = ["testing"] }
+kroma = { path = "../../../node_modules/@kromatv/sdk/rust/kroma", features = ["testing"] }
 tokio = { version = "1", features = ["macros", "rt", "time"] }
 tower = { version = "0.5", features = ["util"] }
 

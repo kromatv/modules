@@ -6,8 +6,8 @@ finds. The core decides what each thing becomes and does every write, so the
 module holds no account, no library and no watch state of KROMA.
 
 Layout: `server/` (the crate), `module.json` (manifest), `audit.json` (what
-`kroma audit` asks of it). See `modules/README.md` for the authoring guide, and
-[the point's contract](../../docs/modules/importer-point.md).
+`kroma audit` asks of it). See [`docs/modules`](https://github.com/kromatv/kroma/tree/main/docs/modules) for the authoring guide, and
+[the point's contract](https://github.com/kromatv/kroma/blob/main/docs/modules/importer-point.md).
 
 ## One reader, two servers
 
@@ -25,7 +25,7 @@ moves only when the reading both share changes.
 ## Where it differs
 
 Every endpoint, the fields read and the page of Emby's documentation each fact
-comes from are in [`docs/reference/emby-api.md`](../../docs/reference/emby-api.md).
+comes from are in [`docs/reference/emby-api.md`](https://github.com/kromatv/kroma/blob/main/docs/reference/emby-api.md).
 Nothing in it was run against an Emby server.
 
 - **Address.** Left empty, the module looks for an Emby on the machine KROMA

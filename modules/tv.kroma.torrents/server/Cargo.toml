@@ -9,8 +9,8 @@ description = "DownloadClient trait + torrent engines (the rqbit helper, Transmi
 license = "AGPL-3.0-or-later"
 
 [dependencies]
-kroma = { path = "../../../server/crates/kroma", features = ["storage"] }
-kroma-module-sdk = { path = "../../../server/crates/kroma-module-sdk", features = ["storage", "core", "domain"] }
+kroma = { path = "../../../node_modules/@kromatv/sdk/rust/kroma", features = ["storage"] }
+kroma-module-sdk = { path = "../../../node_modules/@kromatv/sdk/rust/kroma-module-sdk", features = ["storage", "core", "domain"] }
 kroma-naming = { path = "../../lib/naming" }
 kroma-scene = { path = "../../tv.kroma.scene/server" }
 base64 = "0.22"
@@ -22,7 +22,7 @@ serde_json = "1"
 tracing = "0.1"
 
 [dev-dependencies]
-kroma = { path = "../../../server/crates/kroma", features = ["testing"] }
+kroma = { path = "../../../node_modules/@kromatv/sdk/rust/kroma", features = ["testing"] }
 tokio = { version = "1", features = ["macros", "rt", "time"] }
 tower = { version = "0.5", features = ["util"] }
 
@@ -33,7 +33,7 @@ tokio = { version = "1", features = ["rt-multi-thread"] }
 rusqlite = { version = "0.40", features = ["bundled"] }
 
 [target.'cfg(target_family = "wasm")'.dependencies]
-kroma-sqlite-guest = { path = "../../../server/crates/kroma-sqlite-guest" }
+kroma-sqlite-guest = { path = "../../../node_modules/@kromatv/sdk/rust/kroma-sqlite-guest" }
 
 [profile.dev]
 debug = false
