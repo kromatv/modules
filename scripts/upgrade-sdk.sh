@@ -16,7 +16,7 @@ fi
 
 notes=$(mktemp -d)/notes.md
 checked='passes on it'
-bunx kroma upgrade --to "$1" --notes "$notes" || checked='does not pass on it yet'
+bun run kroma upgrade --to "$1" --notes "$notes" || checked='does not pass on it yet'
 
 if [[ ! -f $notes ]]; then
   [[ $checked == 'passes on it' ]] || exit 1
