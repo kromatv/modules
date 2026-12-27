@@ -1,0 +1,95 @@
+name: Release
+
+# Releases the modules that changed, each on its own tag, `<module id>@<version>`.
+# Started by hand, and it publishes nothing unless asked, until KROMA 0.1.41 is
+# out: from then on every merge to `main` releases what it changed.
+#
+# `kroma stamp` gives a module whose bundle moved the next version, from the
+# titles of the commits that touched it, so nobody writes a version. The bundles
+# are built in a job that holds no secret and no right to write, and published
+# by another one, which runs no code of a module and no script of a package,
+# because it holds the key that signs them.
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish what changed, instead of only building and signing it
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+env:
+  CATALOG: https://github.com/kromatv/kroma/releases/download/modules/modules.json
+
+jobs:
+  ci:
+    uses: ./.github/workflows/ci.yml
+
+  build:
+    name: Build the bundles
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+          filter: blob:none
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
+        with:
+          bun-version-file: .bun-version
+          no-cache: true
+      - run: bun install --frozen-lockfile
+      - run: cargo --version
+      - uses: Swatinem/rust-cache@df37377b3192c40600c03a34012e0a8131f55926 # v2
+        with:
+          workspaces: . -> target/kmod
+          key: bundles
+      - run: bunx kroma stamp --published "$CATALOG"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: bundles
+          path: dist/modules/*.kmod*
+          if-no-files-found: error
+
+  publish:
+    name: Publish
+    needs: [ci, build]
+    runs-on: ubuntu-latest
+    environment:
+      name: modules
+      deployment: false
+    permissions:
+      contents: write
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      SHA: ${{ github.sha }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
+        with:
+          bun-version-file: .bun-version
+          no-cache: true
+      - run: bun install --frozen-lockfile --ignore-scripts
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: bundles
+          path: dist/modules
+      # A server that installed a signed module refuses an unsigned version of it,
+      # so a run without the key fails instead of publishing.
+      - run: bunx kroma release --repo "$GH_REPO" --published "$CATALOG" --sign
+        env:
+          KROMA_SIGNING_KEY: ${{ secrets.KROMA_SIGNING_KEY }}
+      - if: inputs.publish
+        run: scripts/publish-modules.sh
