@@ -5,7 +5,7 @@
     "": {
       "name": "kroma-modules",
       "dependencies": {
-        "@kromatv/sdk": "0.1.41-canary.3675814",
+        "@kromatv/sdk": "0.1.41-canary.3676168",
         "@tanstack/react-query": "^5.108.9",
         "@tanstack/react-router": "^1.171.0",
         "react": "19.3.0",
@@ -209,7 +209,7 @@
 
     "@kromatv/module-vpn": ["@kromatv/module-vpn@workspace:modules/tv.kroma.vpn"],
 
-    "@kromatv/sdk": ["@kromatv/sdk@0.1.41-canary.3675814", "", { "dependencies": { "vite": "8.4.4" }, "peerDependencies": { "@testing-library/react": "^16.3.3", "react": "^19.3.0", "react-dom": "^19.3.0", "vitest": "^5.1.2" }, "optionalPeers": ["@testing-library/react", "react-dom", "vitest"], "bin": { "kroma": "dist/cli.js" } }, "sha512-WMo8LUUfoLI7B3cHFMgX/dHCpGcVhv0mOSGWY2RpdhwbVOsEF7h20jjiBcZ5FJFvcg8uinaVsAcNhgRPm22FtQ=="],
+    "@kromatv/sdk": ["@kromatv/sdk@0.1.41-canary.3676168", "", { "dependencies": { "vite": "8.4.4" }, "peerDependencies": { "@testing-library/react": "^16.3.3", "react": "^19.3.0", "react-dom": "^19.3.0", "vitest": "^5.1.2" }, "optionalPeers": ["@testing-library/react", "react-dom", "vitest"], "bin": { "kroma": "dist/cli.js" } }, "sha512-fXODMJvjovuog14t8mDOgevTGeQ9IOyuqJs3Dq7neb21PNV9XseIqlC+x1w89V0uLSQgHzykXneG2+AK44llPQ=="],
 
     "@oxc-project/types": ["@oxc-project/types@0.163.0", "", {}, "sha512-qhrnX/CaAe5hmDfzReWpZifJ7hJ7hfR4ChsDF355GjyoQAJjB2wXy5aFvJqpNCu1sEevUO45REl7JgtF1X+y8w=="],
 
