@@ -29,6 +29,3 @@ git -c user.name='github-actions[bot]' \
   commit --message "$title"
 git push --force origin "$branch"
 gh pr create --base main --head "$branch" --title "$title" --body-file "$from/body.md"
-
-# A push made with a workflow's own token starts no other workflow.
-gh workflow run ci.yml --ref "$branch"

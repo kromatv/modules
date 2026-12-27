@@ -30,6 +30,8 @@ git diff --binary >"$out/sdk.patch"
 {
   echo "\`kroma upgrade\` moved every module to \`@kromatv/sdk\` $version. \`kroma check\` $checked."
   echo
+  echo "GitHub waits for a person before it runs the checks of a pull request a workflow opened: select **Approve workflows to run** below."
+  echo
   cat "$notes"
 } >"$out/body.md"
 echo "version=$version" >>"${GITHUB_OUTPUT:-/dev/stdout}"
