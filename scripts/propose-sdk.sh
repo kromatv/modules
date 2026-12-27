@@ -14,8 +14,8 @@ title="build: move to @kromatv/sdk $version"
   echo "::error::$version is not a version"
   exit 1
 }
-if git ls-remote --exit-code origin "refs/heads/$branch" >/dev/null; then
-  echo "$branch is already open."
+if [[ $(gh pr list --head "$branch" --state all --json number --jq length) != 0 ]]; then
+  echo "$version was already proposed."
   exit 0
 fi
 
@@ -27,7 +27,7 @@ git apply --index \
 git -c user.name='github-actions[bot]' \
   -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
   commit --message "$title"
-git push origin "$branch"
+git push --force origin "$branch"
 gh pr create --base main --head "$branch" --title "$title" --body-file "$from/body.md"
 
 # A push made with a workflow's own token starts no other workflow.
