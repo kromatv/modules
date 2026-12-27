@@ -1,0 +1,74 @@
+name: SDK
+
+# Every morning, moves the repository to the newest release of @kromatv/sdk and
+# opens a pull request that says what changed. CI runs every module on it, and it
+# is merged like any other. Run it by hand with `canary` to take the SDK built
+# from the last change on kromatv/kroma.
+
+on:
+  schedule:
+    - cron: '17 5 * * *'
+  workflow_dispatch:
+    inputs:
+      to:
+        description: A version, latest or canary
+        default: latest
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sdk
+  cancel-in-progress: false
+
+env:
+  TO: ${{ inputs.to || 'latest' }}
+
+jobs:
+  # Builds every module on the new SDK, so it holds no right to write: what it
+  # changed leaves as a patch.
+  upgrade:
+    name: Upgrade the SDK
+    if: github.repository == 'kromatv/modules'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    outputs:
+      version: ${{ steps.upgrade.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
+        with:
+          bun-version-file: .bun-version
+          no-cache: true
+      - run: bun install --frozen-lockfile
+      - id: upgrade
+        run: scripts/upgrade-sdk.sh "$TO" upgrade
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: steps.upgrade.outputs.version != ''
+        with:
+          name: upgrade
+          path: upgrade
+
+  propose:
+    name: Open the pull request
+    needs: upgrade
+    if: needs.upgrade.outputs.version != ''
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+      contents: write
+      pull-requests: write
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      VERSION: ${{ needs.upgrade.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: upgrade
+          path: ${{ runner.temp }}/upgrade
+      - run: scripts/propose-sdk.sh "$VERSION" "$RUNNER_TEMP/upgrade"

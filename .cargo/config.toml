@@ -1,0 +1,8 @@
+[env]
+# SQLite without the search and spatial extensions, which no module uses.
+LIBSQLITE3_FLAGS = { value = "-USQLITE_ENABLE_FTS3 -USQLITE_ENABLE_FTS3_PARENTHESIS -USQLITE_ENABLE_FTS5 -USQLITE_ENABLE_RTREE", force = true }
+
+# A version published less than three days ago is skipped, so that a hijacked
+# release has time to be caught. What a Cargo.lock names is kept.
+[registry]
+global-min-publish-age = "3 days"

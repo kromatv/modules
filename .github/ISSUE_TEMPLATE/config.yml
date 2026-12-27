@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: A problem in KROMA itself, an app or the SDK
+    url: https://github.com/kromatv/kroma/issues
+    about: Playback, the library, the apps and the module store are in the main repository.
+  - name: Security vulnerability
+    url: https://github.com/kromatv/modules/security/advisories/new
+    about: Report it privately, not in a public issue.

@@ -1,7 +1,7 @@
 // Written by the kroma CLI from the routes this module's server declares.
 // `kroma dev`, `kroma build` and `kroma check` refresh it. Do not edit.
 
-import { useModuleMutation, useModuleQuery } from '@kromatv/module-sdk';
+import { useModuleMutation, useModuleQuery } from '@kromatv/sdk';
 import { z } from 'zod';
 
 export const Acknowledged = z.object({

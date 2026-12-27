@@ -1,0 +1,8 @@
+node_modules/
+target/
+dist/
+*.kmod
+.DS_Store
+.env
+modules/*/ui/src/messages.d.ts
+modules/*/ui/src/slots.d.ts

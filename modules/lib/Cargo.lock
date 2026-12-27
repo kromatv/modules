@@ -970,7 +970,7 @@ dependencies = [
 
 [[package]]
 name = "kroma-http"
-version = "0.1.0"
+version = "0.1.41-canary.3675814"
 dependencies = [
  "anyhow",
  "bytes",
@@ -991,7 +991,7 @@ version = "0.1.0"
 
 [[package]]
 name = "kroma-module-host"
-version = "0.1.0"
+version = "0.1.41-canary.3675814"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -1010,7 +1010,7 @@ dependencies = [
 
 [[package]]
 name = "kroma-module-wire"
-version = "0.1.0"
+version = "0.1.41-canary.3675814"
 dependencies = [
  "serde",
  "serde_json",
@@ -1026,7 +1026,7 @@ dependencies = [
 
 [[package]]
 name = "kroma-primitives"
-version = "0.1.0"
+version = "0.1.41-canary.3675814"
 dependencies = [
  "getrandom 0.3.4",
  "hex",
@@ -1056,7 +1056,7 @@ dependencies = [
 
 [[package]]
 name = "kroma-sqlite"
-version = "0.1.0"
+version = "0.1.41-canary.3675814"
 dependencies = [
  "anyhow",
  "kroma-sqlite-guest",
@@ -1069,11 +1069,11 @@ dependencies = [
 
 [[package]]
 name = "kroma-sqlite-guest"
-version = "0.1.0"
+version = "0.1.41-canary.3675814"
 
 [[package]]
 name = "kroma-testing"
-version = "0.1.0"
+version = "0.1.41-canary.3675814"
 dependencies = [
  "tempfile",
 ]

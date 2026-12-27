@@ -1,0 +1,7 @@
+# A dependency cooldown, the npm half of the one in .cargo/config.toml: bun
+# skips a version published less than three days ago. What bun.lock already
+# names is kept. To take a fix sooner, run that one `bun update <name>` with
+# `--minimum-release-age=0`. KROMA's own SDK is taken the day it comes out.
+[install]
+minimumReleaseAge = 259200
+minimumReleaseAgeExcludes = ["@kromatv/sdk"]
