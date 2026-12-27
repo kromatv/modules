@@ -47,9 +47,13 @@ jobs:
           no-cache: true
       - run: bun install --frozen-lockfile
       - run: cargo --version
+      # Every module builds into target/kmod, which belongs to no one cargo
+      # workspace, so the directory is kept whole.
       - uses: Swatinem/rust-cache@df37377b3192c40600c03a34012e0a8131f55926 # v2
         with:
-          workspaces: . -> target/kmod
+          workspaces: modules/lib
+          cache-directories: ${{ github.workspace }}/target/kmod
+          cache-all-crates: true
           key: rust
           save-if: ${{ github.ref == 'refs/heads/main' }}
       - run: bun run check --no-ts
@@ -71,7 +75,9 @@ jobs:
       - run: cargo --version
       - uses: Swatinem/rust-cache@df37377b3192c40600c03a34012e0a8131f55926 # v2
         with:
-          workspaces: . -> target/kmod
+          workspaces: modules/lib
+          cache-directories: ${{ github.workspace }}/target/kmod
+          cache-all-crates: true
           key: components
           save-if: ${{ github.ref == 'refs/heads/main' }}
       - run: bun run test:component
@@ -92,7 +98,9 @@ jobs:
       - run: cargo --version
       - uses: Swatinem/rust-cache@df37377b3192c40600c03a34012e0a8131f55926 # v2
         with:
-          workspaces: . -> target/kmod
+          workspaces: modules/lib
+          cache-directories: ${{ github.workspace }}/target/kmod
+          cache-all-crates: true
           key: audit
           save-if: ${{ github.ref == 'refs/heads/main' }}
       - run: bun run audit
