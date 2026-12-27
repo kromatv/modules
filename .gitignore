@@ -2,6 +2,8 @@ node_modules/
 target/
 dist/
 *.kmod
+coverage/
+lcov.info
 .DS_Store
 .env
 modules/*/ui/src/messages.d.ts
