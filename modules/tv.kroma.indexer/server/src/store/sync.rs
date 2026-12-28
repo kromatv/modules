@@ -12,10 +12,14 @@ const PURPOSE: &str = "indexer-definitions";
 impl DefinitionStore {
     /// Downloads and extracts the current definition set, replacing the cache
     /// (extract to a temp dir, then swap the yml files in). Waits for any sync
-    /// of the same cache already running, rather than extracting over it.
+    /// of the same cache already running, rather than extracting over it. The
+    /// list of what it brought is ready for the next [`DefinitionStore::list`].
     pub fn sync(&self) -> Result<SyncReport> {
-        let _running = SyncLock::take(&self.dir)?;
-        self.sync_now()
+        let running = SyncLock::take(&self.dir)?;
+        let report = self.sync_now()?;
+        drop(running);
+        self.list()?;
+        Ok(report)
     }
 
     pub(super) fn sync_now(&self) -> Result<SyncReport> {
