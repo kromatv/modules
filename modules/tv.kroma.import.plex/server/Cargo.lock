@@ -490,7 +490,7 @@ dependencies = [
 
 [[package]]
 name = "kroma"
-version = "0.1.41-canary.3676168"
+version = "0.1.41-canary.3677458"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -511,7 +511,7 @@ dependencies = [
 
 [[package]]
 name = "kroma-db"
-version = "0.1.41-canary.3676168"
+version = "0.1.41-canary.3677458"
 dependencies = [
  "anyhow",
  "kroma-domain",
@@ -528,7 +528,7 @@ dependencies = [
 
 [[package]]
 name = "kroma-domain"
-version = "0.1.41-canary.3676168"
+version = "0.1.41-canary.3677458"
 dependencies = [
  "kroma-module-wire",
  "serde",
@@ -537,7 +537,7 @@ dependencies = [
 
 [[package]]
 name = "kroma-http"
-version = "0.1.41-canary.3676168"
+version = "0.1.41-canary.3677458"
 dependencies = [
  "anyhow",
  "bytes",
@@ -554,7 +554,7 @@ dependencies = [
 
 [[package]]
 name = "kroma-i18n"
-version = "0.1.41-canary.3676168"
+version = "0.1.41-canary.3677458"
 dependencies = [
  "serde_json",
 ]
@@ -565,7 +565,7 @@ version = "0.1.0"
 
 [[package]]
 name = "kroma-macros"
-version = "0.1.41-canary.3676168"
+version = "0.1.41-canary.3677458"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -576,7 +576,7 @@ dependencies = [
 
 [[package]]
 name = "kroma-module-host"
-version = "0.1.41-canary.3676168"
+version = "0.1.41-canary.3677458"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -595,14 +595,14 @@ dependencies = [
 
 [[package]]
 name = "kroma-module-macros"
-version = "0.1.41-canary.3676168"
+version = "0.1.41-canary.3677458"
 dependencies = [
  "sha2",
 ]
 
 [[package]]
 name = "kroma-module-manifest"
-version = "0.1.41-canary.3676168"
+version = "0.1.41-canary.3677458"
 dependencies = [
  "kroma-module-wire",
  "semver",
@@ -624,7 +624,7 @@ dependencies = [
 
 [[package]]
 name = "kroma-module-runtime"
-version = "0.1.41-canary.3676168"
+version = "0.1.41-canary.3677458"
 dependencies = [
  "anyhow",
  "axum",
@@ -643,7 +643,7 @@ dependencies = [
 
 [[package]]
 name = "kroma-module-sdk"
-version = "0.1.41-canary.3676168"
+version = "0.1.41-canary.3677458"
 dependencies = [
  "anyhow",
  "axum",
@@ -667,7 +667,7 @@ dependencies = [
 
 [[package]]
 name = "kroma-module-wire"
-version = "0.1.41-canary.3676168"
+version = "0.1.41-canary.3677458"
 dependencies = [
  "serde",
  "serde_json",
@@ -675,7 +675,7 @@ dependencies = [
 
 [[package]]
 name = "kroma-primitives"
-version = "0.1.41-canary.3676168"
+version = "0.1.41-canary.3677458"
 dependencies = [
  "getrandom 0.3.4",
  "hex",
@@ -685,7 +685,7 @@ dependencies = [
 
 [[package]]
 name = "kroma-requests"
-version = "0.1.41-canary.3676168"
+version = "0.1.41-canary.3677458"
 dependencies = [
  "anyhow",
  "kroma-db",
@@ -701,7 +701,7 @@ dependencies = [
 
 [[package]]
 name = "kroma-sqlite"
-version = "0.1.41-canary.3676168"
+version = "0.1.41-canary.3677458"
 dependencies = [
  "anyhow",
  "kroma-sqlite-guest",
@@ -714,11 +714,11 @@ dependencies = [
 
 [[package]]
 name = "kroma-sqlite-guest"
-version = "0.1.41-canary.3676168"
+version = "0.1.41-canary.3677458"
 
 [[package]]
 name = "kroma-testing"
-version = "0.1.41-canary.3676168"
+version = "0.1.41-canary.3677458"
 dependencies = [
  "tempfile",
 ]
