@@ -10,6 +10,7 @@ use serde::{Deserialize, Serialize};
 use crate::definition::{self, Definition};
 
 mod heal;
+mod listed;
 mod lock;
 mod status;
 mod sync;
@@ -82,17 +83,6 @@ impl DefinitionStore {
         std::fs::read_dir(&self.dir).is_ok_and(|entries| entries.flatten().any(|e| is_yml(&e)))
     }
 
-    /// List cached definitions (lightweight metadata), sorted by name.
-    pub fn list(&self) -> Result<Vec<DefinitionMeta>> {
-        let Ok(entries) = std::fs::read_dir(&self.dir) else {
-            return Ok(Vec::new());
-        };
-        let entries = entries.collect::<std::io::Result<Vec<_>>>()?;
-        let mut listed: Vec<_> = entries.iter().filter_map(listed_definition).collect();
-        listed.sort_by_key(|meta| meta.name.to_lowercase());
-        Ok(listed)
-    }
-
     /// Load and fully parse one definition by id. The id reaches this from an
     /// admin request body, so it is checked against the cache-file vocabulary
     /// before it is joined onto a path.
@@ -116,21 +106,6 @@ impl DefinitionStore {
         }
         Ok(self.dir.join(format!("{id}.yml")))
     }
-}
-
-// Keyed on the file stem, not the internal `id`: a definition's internal id can
-// differ from its filename (`darkpeers-api.yml` -> `id: darkpeers`), and the stem
-// is what `load` resolves.
-fn listed_definition(entry: &std::fs::DirEntry) -> Option<DefinitionMeta> {
-    if !is_yml(entry) {
-        return None;
-    }
-    let path = entry.path();
-    let meta: DefinitionMeta = serde_yaml::from_slice(&std::fs::read(&path).ok()?).ok()?;
-    Some(DefinitionMeta {
-        id: path.file_stem()?.to_string_lossy().into_owned(),
-        ..meta
-    })
 }
 
 fn is_definition_id(id: &str) -> bool {
