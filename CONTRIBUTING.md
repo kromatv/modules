@@ -39,7 +39,7 @@ your pull request.
 ## Add a module
 
 ```bash
-bunx kroma create tv.kroma.notes   # writes modules/tv.kroma.notes
+bun run kroma create tv.kroma.notes   # writes modules/tv.kroma.notes
 ```
 
 It takes the SDK and the tools from the root of the repository, so it has none of

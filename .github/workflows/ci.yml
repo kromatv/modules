@@ -9,9 +9,6 @@ on:
   push:
     branches: [main]
   workflow_call:
-    secrets:
-      SONAR_TOKEN:
-        required: false
   workflow_dispatch:
 
 permissions:
@@ -26,8 +23,6 @@ jobs:
     name: Pages and manifests
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    outputs:
-      sonar: ${{ steps.sonar.outputs.run }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -36,16 +31,12 @@ jobs:
         with:
           bun-version-file: .bun-version
           no-cache: true
-      - run: bun install --frozen-lockfile
+      - run: bun install --frozen-lockfile --ignore-scripts
       - run: bun run lint
       - run: bun run check --no-rust
       - run: bun run test:coverage
       - run: shellcheck scripts/*.sh
       - uses: docker://rhysd/actionlint:1.7.12@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667
-      - id: sonar
-        env:
-          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-        run: echo "run=$([ -n "$SONAR_TOKEN" ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: coverage-pages
@@ -64,7 +55,7 @@ jobs:
         with:
           bun-version-file: .bun-version
           no-cache: true
-      - run: bun install --frozen-lockfile
+      - run: bun install --frozen-lockfile --ignore-scripts
       - run: cargo --version
       # Every module builds into target/kmod, which belongs to no one cargo
       # workspace, so the directory is kept whole.
@@ -80,7 +71,7 @@ jobs:
         with:
           tool: cargo-llvm-cov
       - run: rustup component add llvm-tools
-      - run: bunx kroma cargo llvm-cov --ignore-filename-regex '/(tests|node_modules)/' --lcov --output-path lcov.info
+      - run: bun run kroma cargo llvm-cov --ignore-filename-regex '/(tests|node_modules)/' --lcov --output-path lcov.info
       - run: |
           mkdir -p coverage
           find modules -name lcov.info -not -path '*/node_modules/*' -exec scripts/merge-lcov.sh {} + > coverage/rust.info
@@ -102,7 +93,7 @@ jobs:
         with:
           bun-version-file: .bun-version
           no-cache: true
-      - run: bun install --frozen-lockfile
+      - run: bun install --frozen-lockfile --ignore-scripts
       - run: cargo --version
       - uses: Swatinem/rust-cache@770a4141d216c808f6a0edd5ce7e70f2a7731e2f # v2
         with:
@@ -125,7 +116,7 @@ jobs:
         with:
           bun-version-file: .bun-version
           no-cache: true
-      - run: bun install --frozen-lockfile
+      - run: bun install --frozen-lockfile --ignore-scripts
       - run: cargo --version
       - uses: Swatinem/rust-cache@770a4141d216c808f6a0edd5ce7e70f2a7731e2f # v2
         with:
@@ -137,15 +128,19 @@ jobs:
       - run: bun run audit
 
   # Not one of the jobs `Required` waits for: what SonarCloud finds is shown on
-  # the pull request, and SonarCloud being down holds nothing back.
+  # the pull request, and SonarCloud being down holds nothing back. It takes the
+  # job's own identity, which GitHub gives no pull request from a fork.
   sonar:
     name: SonarCloud
     needs: [pages, rust]
     if: >-
-      needs.pages.outputs.sonar == 'true'
-      && (github.event_name == 'pull_request' || github.ref == 'refs/heads/main')
+      github.event.pull_request.head.repo.full_name == github.repository
+      || github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    permissions:
+      contents: read
+      id-token: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -156,10 +151,8 @@ jobs:
           pattern: coverage-*
           merge-multiple: true
           path: coverage
+      - uses: SonarSource/sonarqube-auth-action@b372e2c2930aadfcc4f4399446da1e12772709ad # v1.2.0
       - uses: SonarSource/sonarqube-scan-action@df8fcbf68e4d0aa897a60b23717c13dec6bfe079 # v9.0.0
-        env:
-          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-          SONAR_HOST_URL: https://sonarcloud.io
 
   required:
     name: Required

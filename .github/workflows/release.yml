@@ -30,6 +30,9 @@ env:
 
 jobs:
   ci:
+    permissions:
+      contents: read
+      id-token: write
     uses: ./.github/workflows/ci.yml
 
   build:
@@ -46,7 +49,7 @@ jobs:
         with:
           bun-version-file: .bun-version
           no-cache: true
-      - run: bun install --frozen-lockfile
+      - run: bun install --frozen-lockfile --ignore-scripts
       - run: cargo --version
       - uses: Swatinem/rust-cache@770a4141d216c808f6a0edd5ce7e70f2a7731e2f # v2
         with:
@@ -54,7 +57,7 @@ jobs:
           cache-directories: ${{ github.workspace }}/target/kmod
           cache-all-crates: true
           key: bundles
-      - run: bunx kroma stamp --published "$CATALOG"
+      - run: bun run kroma stamp --published "$CATALOG"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: bundles
@@ -90,7 +93,7 @@ jobs:
           path: dist/modules
       # A server that installed a signed module refuses an unsigned version of it,
       # so a run without the key fails instead of publishing.
-      - run: bunx kroma release --repo "$GH_REPO" --published "$CATALOG" --sign
+      - run: bun run kroma release --repo "$GH_REPO" --published "$CATALOG" --sign
         env:
           KROMA_SIGNING_KEY: ${{ secrets.KROMA_SIGNING_KEY }}
       - if: inputs.publish
