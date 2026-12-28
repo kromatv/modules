@@ -17,6 +17,15 @@ on:
         description: Publish what changed, instead of only building and signing it
         type: boolean
         default: false
+      modules:
+        description: The folders to release, such as modules/tv.kroma.mdns, or every module when empty
+        type: string
+        default: ''
+      after:
+        description: The repository whose catalog this release continues
+        type: choice
+        options: [kromatv/modules, kromatv/kroma]
+        default: kromatv/modules
 
 permissions:
   contents: read
@@ -26,7 +35,8 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  CATALOG: https://github.com/kromatv/kroma/releases/download/modules/modules.json
+  CATALOG: https://github.com/${{ inputs.after }}/releases/download/modules/modules.json
+  HISTORY: https://github.com/${{ inputs.after }}/releases/download/modules/history.json
 
 jobs:
   ci:
@@ -57,7 +67,11 @@ jobs:
           cache-directories: ${{ github.workspace }}/target/kmod
           cache-all-crates: true
           key: bundles
-      - run: bun run kroma stamp --published "$CATALOG"
+      - run: |
+          read -ra only <<< "$MODULES"
+          bun run kroma stamp "${only[@]}" --published "$CATALOG"
+        env:
+          MODULES: ${{ inputs.modules }}
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: bundles
@@ -93,7 +107,7 @@ jobs:
           path: dist/modules
       # A server that installed a signed module refuses an unsigned version of it,
       # so a run without the key fails instead of publishing.
-      - run: bun run kroma release --repo "$GH_REPO" --published "$CATALOG" --sign
+      - run: bun run kroma release --repo "$GH_REPO" --published "$CATALOG" --published-history "$HISTORY" --sign
         env:
           KROMA_SIGNING_KEY: ${{ secrets.KROMA_SIGNING_KEY }}
       - if: inputs.publish
