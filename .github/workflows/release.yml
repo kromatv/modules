@@ -1,31 +1,24 @@
 name: Release
 
-# Releases the modules that changed, each on its own tag, `<module id>@<version>`.
-# Started by hand, and it publishes nothing unless asked, until KROMA 0.1.41 is
-# out: from then on every merge to `main` releases what it changed.
-#
-# `kroma stamp` gives a module whose bundle moved the next version, from the
-# titles of the commits that touched it, so nobody writes a version. The bundles
-# are built in a job that holds no secret and no right to write, and published
-# by another one, which runs no code of a module and no script of a package,
-# because it holds the key that signs them.
+# A merge to `main` releases the modules it changed, each on its own tag,
+# `<module id>@<version>`. `kroma stamp` gives a module whose bundle moved the
+# next version, from the titles of the commits that touched it, so nobody writes
+# a version. The bundles are built in a job that holds no secret and no right to
+# write, and published by another one, which runs no code of a module and no
+# script of a package, because it holds the key that signs them.
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'modules/**'
+      - 'package.json'
+      - 'bun.lock'
+      - 'rust-toolchain.toml'
+      - '.cargo/config.toml'
+      - '.github/workflows/release.yml'
+      - 'scripts/publish-modules.sh'
   workflow_dispatch:
-    inputs:
-      publish:
-        description: Publish what changed, instead of only building and signing it
-        type: boolean
-        default: false
-      modules:
-        description: The folders to release, such as modules/tv.kroma.mdns, or every module when empty
-        type: string
-        default: ''
-      after:
-        description: The repository whose catalog this release continues
-        type: choice
-        options: [kromatv/modules, kromatv/kroma]
-        default: kromatv/modules
 
 permissions:
   contents: read
@@ -35,15 +28,14 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  CATALOG: https://github.com/${{ inputs.after }}/releases/download/modules/modules.json
-  HISTORY: https://github.com/${{ inputs.after }}/releases/download/modules/history.json
+  CATALOG: https://github.com/${{ github.repository }}/releases/download/modules/modules.json
 
 jobs:
   ci:
+    uses: ./.github/workflows/ci.yml
     permissions:
       contents: read
       id-token: write
-    uses: ./.github/workflows/ci.yml
 
   build:
     name: Build the bundles
@@ -67,11 +59,7 @@ jobs:
           cache-directories: ${{ github.workspace }}/target/kmod
           cache-all-crates: true
           key: bundles
-      - run: |
-          read -ra only <<< "$MODULES"
-          bun run kroma stamp "${only[@]}" --published "$CATALOG"
-        env:
-          MODULES: ${{ inputs.modules }}
+      - run: bun run kroma stamp --published "$CATALOG"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: bundles
@@ -107,8 +95,7 @@ jobs:
           path: dist/modules
       # A server that installed a signed module refuses an unsigned version of it,
       # so a run without the key fails instead of publishing.
-      - run: bun run kroma release --repo "$GH_REPO" --published "$CATALOG" --published-history "$HISTORY" --sign
+      - run: bun run kroma release --repo "$GH_REPO" --published "$CATALOG" --sign
         env:
           KROMA_SIGNING_KEY: ${{ secrets.KROMA_SIGNING_KEY }}
-      - if: inputs.publish
-        run: scripts/publish-modules.sh
+      - run: scripts/publish-modules.sh

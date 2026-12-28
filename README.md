@@ -32,11 +32,6 @@ remove it just as easily.
 
 </div>
 
-> [!NOTE]
-> The modules move here with KROMA 0.1.41. Until it is out, they are still
-> released from [kromatv/kroma](https://github.com/kromatv/kroma/tree/main/modules),
-> and a pull request for one goes there.
-
 There is nothing to download from this page. In KROMA, open **Admin** > **Modules**,
 and choose.
 
