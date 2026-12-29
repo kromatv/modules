@@ -3,7 +3,7 @@
   "schemaVersion": 3,
   "id": "tv.kroma.remote",
   "name": "Remote access",
-  "version": "0.3.36",
+  "version": "0.3.98",
   "description": "Reach your server from outside your home over HTTPS: one public address to share and to use with Quick Connect, a port your router opens for it over UPnP, or KROMA's own relay with a KROMA+ licence. Turn it off to hide its page.",
   "tagline": "Watch your films and series away from home.",
   "translations": {
