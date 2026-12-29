@@ -25,7 +25,7 @@ mod url;
 
 pub use on_site::on_site;
 pub use parse_html::parse_html;
-pub use parse_json::parse_json;
+pub use parse_json::{counts_no_result, parse_json};
 pub use parse_xml::parse_xml;
 pub use release::{magnet_link, to_release};
 pub use request::{build_requests, SearchRequest};
