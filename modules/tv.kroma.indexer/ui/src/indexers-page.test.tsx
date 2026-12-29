@@ -6,7 +6,7 @@ import {
   type EngineContribution,
   useAdminHost,
 } from '@kromatv/module-sdk';
-import { type Answers, moduleHost } from '@kromatv/module-sdk/testing';
+import type { Answers } from '@kromatv/module-sdk/testing';
 import { I18nProvider } from '@kromatv/ui';
 import { KitProvider } from '@kromatv/ui/kit';
 import { createInputTestHost, layout, measuring } from '@kromatv/ui/testing';
@@ -14,12 +14,12 @@ import { act, fireEvent, screen, waitFor } from '@testing-library/react';
 import { type ReactNode, Suspense } from 'react';
 import { describe, expect, it } from 'vitest';
 import type { IndexerView } from './api.gen';
-import { BUILTIN_INDEXER, DEFINITION, TORZNAB_INDEXER } from './indexer.fixture';
+import { BUILTIN_INDEXER, DEFINITION, TORZNAB_INDEXER, indexerHost } from './indexer.fixture';
 import IndexersPage from './indexers-page.component';
 
 const inputHost = createInputTestHost();
 
-const ADD = 'indexers.add';
+const ADD = 'Add an indexer';
 
 const ADMIN: AdminHostValue['user'] = {
   id: brandedId('UserId').parse('u1'),
@@ -54,7 +54,7 @@ function AsAdmin({ children }: Readonly<{ children: ReactNode }>) {
 }
 
 async function show(ui: ReactNode, answers: Answers = {}) {
-  const host = moduleHost(answers);
+  const host = indexerHost(answers);
   await act(async () => {
     inputHost.render(
       <KitProvider config={{ entry: { physicalKeyboard: true } }}>
@@ -152,7 +152,7 @@ describe('the indexers page', () => {
 
     await pressFirst(ADD);
 
-    expect(await screen.findByRole('menuitem', { name: 'indexers.builtinKind' })).toBeTruthy();
+    expect(await screen.findByRole('menuitem', { name: 'Built-in tracker' })).toBeTruthy();
     expect(screen.getByRole('menuitem', { name: 'Torznab' })).toBeTruthy();
   });
 

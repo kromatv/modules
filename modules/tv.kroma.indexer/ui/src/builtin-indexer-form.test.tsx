@@ -1,4 +1,4 @@
-import { type Answers, moduleHost } from '@kromatv/module-sdk/testing';
+import type { Answers } from '@kromatv/module-sdk/testing';
 import { I18nProvider } from '@kromatv/ui';
 import { KitProvider } from '@kromatv/ui/kit';
 import { createInputTestHost } from '@kromatv/ui/testing';
@@ -7,7 +7,7 @@ import type { ReactNode } from 'react';
 import { describe, expect, it } from 'vitest';
 import type { IndexerDefinitionDetailView, IndexerView } from './api.gen';
 import { BuiltinIndexerForm } from './builtin-indexer-form.component';
-import { BUILTIN_INDEXER, DEFINITION } from './indexer.fixture';
+import { BUILTIN_INDEXER, DEFINITION, indexerHost } from './indexer.fixture';
 
 const inputHost = createInputTestHost();
 
@@ -27,7 +27,7 @@ async function form(
   }> = {},
 ) {
   const ended: boolean[] = [];
-  const host = moduleHost({
+  const host = indexerHost({
     'GET /indexers/definitions/yts': options.detail ?? DEFINITION,
     ...options.answers,
   });
