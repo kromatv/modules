@@ -74,7 +74,8 @@ fn hdr_of(video: &kroma::domain::VideoStream) -> Vec<HdrFormat> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use kroma::domain::{AudioStream, SubtitleTrack, VideoStream};
+    use kroma::domain::{AudioStream, VideoStream};
+    use serde_json::json;
 
     fn file() -> MediaFile {
         MediaFile {
@@ -150,12 +151,8 @@ mod tests {
     #[test]
     fn a_probed_file_speaks_the_languages_of_its_subtitles() {
         let mut subtitled = file();
-        subtitled.subtitles = vec![SubtitleTrack {
-            language: Some("ger".into()),
-            codec: "subrip".into(),
-            title: None,
-            forced: false,
-        }];
+        subtitled.subtitles =
+            serde_json::from_value(json!([{ "language": "ger", "codec": "subrip" }])).unwrap();
 
         let facts = file_facts(&subtitled, None);
 
