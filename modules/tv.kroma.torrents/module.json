@@ -3,7 +3,7 @@
   "schemaVersion": 3,
   "id": "tv.kroma.torrents",
   "name": "Downloads",
-  "version": "0.7.22",
+  "version": "0.7.134",
   "description": "Your downloads queue, with its own torrent client, rqbit, which it fetches and runs for you. Transmission, qBittorrent, SABnzbd and NZBGet plug in through their own modules, and each download goes to a client that speaks its protocol, torrent or Usenet.",
   "tagline": "One queue for every download, with a torrent client built in.",
   "translations": {
