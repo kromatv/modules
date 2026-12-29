@@ -1,18 +1,18 @@
-import { type Answers, moduleHost } from '@kromatv/module-sdk/testing';
+import type { Answers } from '@kromatv/module-sdk/testing';
 import { I18nProvider } from '@kromatv/ui';
 import { KitProvider } from '@kromatv/ui/kit';
 import { createInputTestHost } from '@kromatv/ui/testing';
 import { fireEvent, screen, waitFor } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import type { IndexerView } from './api.gen';
-import { TORZNAB_INDEXER } from './indexer.fixture';
+import { TORZNAB_INDEXER, indexerHost } from './indexer.fixture';
 import { TorznabIndexerForm } from './torznab-indexer-form.component';
 
 const inputHost = createInputTestHost();
 
 function form(answers: Answers = {}, indexer: IndexerView = TORZNAB_INDEXER) {
   const ended: boolean[] = [];
-  const host = moduleHost(answers);
+  const host = indexerHost(answers);
   inputHost.render(
     <KitProvider config={{ entry: { physicalKeyboard: true } }}>
       <I18nProvider locale="en">

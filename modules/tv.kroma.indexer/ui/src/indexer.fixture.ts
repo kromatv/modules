@@ -1,4 +1,13 @@
+import { addCatalogs } from '@kromatv/core';
+import { type Answers, moduleHost } from '@kromatv/module-sdk/testing';
+import en from '../../locales/en.json';
 import type { IndexerDefinitionDetailView, IndexerView } from './api.gen';
+
+/** The module in a test, with its own texts as a server hands them to its pages. */
+export function indexerHost(answers: Answers) {
+  addCatalogs('tv.kroma.test', { en });
+  return moduleHost(answers);
+}
 
 export const DEFINITION: IndexerDefinitionDetailView = {
   id: 'yts',

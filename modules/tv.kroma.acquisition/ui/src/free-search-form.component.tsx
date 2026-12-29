@@ -1,4 +1,3 @@
-import type { MessageKey } from '@kromatv/i18n';
 import { useT } from '@kromatv/module-sdk';
 import { Box, Button, Field, Row, SegmentGroup, Text } from '@kromatv/ui/kit';
 import {
@@ -16,7 +15,7 @@ const TARGET_LABEL = {
   movie: 'requests.targetMovie',
   season: 'requests.targetSeason',
   episode: 'requests.targetEpisode',
-} as const satisfies Record<FreeTarget, MessageKey>;
+} as const satisfies Record<FreeTarget, string>;
 
 interface FreeSearchProps {
   search: FreeSearchRunner;

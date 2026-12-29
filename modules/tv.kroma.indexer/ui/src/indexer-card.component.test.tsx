@@ -1,8 +1,9 @@
-import { type Answers, moduleHost } from '@kromatv/module-sdk/testing';
+import type { Answers } from '@kromatv/module-sdk/testing';
 import { createInputTestHost, onScreen } from '@kromatv/ui/testing';
 import { fireEvent, screen, waitFor } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import type { IndexerTestResult, IndexerView } from './api.gen';
+import { indexerHost } from './indexer.fixture';
 import { IndexerCard } from './indexer-card.component';
 
 const inputHost = createInputTestHost();
@@ -28,7 +29,7 @@ const PASSED: IndexerTestResult = {
 };
 
 function card(ix: IndexerView, answers: Answers = {}) {
-  const host = moduleHost(answers);
+  const host = indexerHost(answers);
   inputHost.render(onScreen(<IndexerCard ix={ix} onEdit={() => undefined} />), {
     wrapper: host.wrapper,
   });

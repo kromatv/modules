@@ -1,6 +1,5 @@
 import type { LedgerEpisode, RequestId } from '@kromatv/client/requests';
 import { datedDayLabel, qualityBadgeForVideo } from '@kromatv/core';
-import type { MessageKey } from '@kromatv/i18n';
 import { ModuleSlot, TABULAR, useLocale, useT } from '@kromatv/module-sdk';
 import { Box, Img, Row, Text } from '@kromatv/ui/kit';
 import type { ReactNode } from 'react';
@@ -12,7 +11,7 @@ const STATE_FACE = {
   unaired: { label: 'requests.stateUnaired', tone: 'textDim' },
   missing: { label: 'requests.stateMissing', tone: 'accentText' },
   untracked: { label: 'requests.stateUntracked', tone: 'textDim' },
-} as const satisfies Record<EpisodeState, { label: MessageKey; tone: string }>;
+} as const satisfies Record<EpisodeState, { label: string; tone: string }>;
 
 function EpisodeName({ episode }: Readonly<{ episode: LedgerEpisode }>) {
   const t = useT();
