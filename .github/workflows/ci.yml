@@ -2,12 +2,10 @@ name: CI
 
 # Every module, against the one SDK this repository pins. No secret is needed
 # here: a pull request from a fork runs the same jobs, and only its coverage is
-# not sent to SonarCloud.
+# not sent to SonarCloud. On `main` the Release workflow calls it.
 
 on:
   pull_request:
-  push:
-    branches: [main]
   workflow_call:
   workflow_dispatch:
 
