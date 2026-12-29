@@ -17,6 +17,8 @@ fi
 notes=$(mktemp -d)/notes.md
 checked='passes on it'
 bun run kroma upgrade --to "$1" --notes "$notes" || checked='does not pass on it yet'
+# The shared crates belong to no module, so the check above leaves their lock as it was.
+cargo metadata --manifest-path modules/lib/Cargo.toml --format-version 1 >/dev/null
 
 if [[ ! -f $notes ]]; then
   [[ $checked == 'passes on it' ]] || exit 1
