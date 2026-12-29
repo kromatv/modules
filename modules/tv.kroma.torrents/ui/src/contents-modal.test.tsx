@@ -86,8 +86,7 @@ describe('what a download holds', () => {
   });
 
   it.each([
-    ['the corner', () => pressOn(screen.getAllByLabelText('common.close')[0] ?? document.body)],
-    ['the footer', () => pressOn(screen.getAllByLabelText('common.close')[1] ?? document.body)],
+    ['the footer', () => pressOn(screen.getByRole('button', { name: 'common.close' }))],
     ['back', back],
   ])('ends from %s', async (_where, leave) => {
     const { onEnd } = await modal();
