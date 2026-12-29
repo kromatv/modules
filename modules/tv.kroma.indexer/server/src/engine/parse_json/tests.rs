@@ -67,6 +67,19 @@ fn parse_json_missing_rows_returns_empty() {
 }
 
 #[test]
+fn an_answer_counts_no_result_only_where_the_definition_reads_a_count_of_zero() {
+    let counted = "{selector: data.movies, count: {selector: data.movie_count}}";
+    let none = r#"{"status":"ok","data":{"movie_count":0,"limit":50}}"#;
+    let says = |rows: &str, body: &str| counts_no_result(&rows_def(rows, ""), body);
+
+    assert!(says(counted, none));
+    assert!(!says(counted, r#"{"data":{"movie_count":3}}"#));
+    assert!(!says(counted, r#"{"data":{}}"#));
+    assert!(!says(counted, "<html></html>"));
+    assert!(!says("{selector: data.movies}", none));
+}
+
+#[test]
 fn a_json_field_with_no_selector_reads_the_whole_row() {
     let rels = read(
         "{selector: items}",

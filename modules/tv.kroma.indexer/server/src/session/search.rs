@@ -159,9 +159,9 @@ impl Session {
     // definition's row selector no longer matches its markup. Only the body
     // tells the two apart, so a short one is quoted.
     fn note_no_row(&self, req: &SearchRequest, answer: &Answer) {
-        // A newznab `total="0"` response header is the tracker stating it has
-        // nothing, so warning about selectors there cries wolf.
-        if declared_empty(&answer.body) {
+        // The tracker states that it has nothing, in a newznab `total="0"` header
+        // or in the count its definition reads: a warning there cries wolf.
+        if declared_empty(&answer.body) || engine::counts_no_result(&self.def, &answer.body) {
             tracing::info!(
                 indexer = %self.def.name,
                 url = %req.url,

@@ -28,6 +28,17 @@ pub fn parse_json(
     })
 }
 
+/// Whether the answer counts no result itself, where the definition says how to
+/// read that count (`rows.count`). YTS then leaves its rows out of the answer.
+pub fn counts_no_result(def: &Definition, body: &str) -> bool {
+    let count = def.search.rows.count.as_ref();
+    let Some(selector) = count.and_then(|count| count.selector.as_deref()) else {
+        return false;
+    };
+    serde_json::from_str::<Value>(body)
+        .is_ok_and(|root| json_get(&root, selector).map(json_scalar_string).as_deref() == Some("0"))
+}
+
 #[derive(Clone)]
 struct JsonNode<'a> {
     value: &'a Value,
