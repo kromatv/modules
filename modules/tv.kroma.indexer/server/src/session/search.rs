@@ -3,7 +3,7 @@ use std::collections::HashSet;
 use crate::engine::{self, SearchRequest};
 use crate::{Query, Release, SearchOutcome};
 
-use super::response::{browser_json, declared_empty, refusal, snippet};
+use super::response::{browser_json, declared_empty, page_for_feed, refusal, snippet};
 use super::{Session, RATE_LIMIT_COOLDOWN};
 
 struct Answer {
@@ -79,7 +79,7 @@ impl Session {
         }
         let releases = self.parsed(req, &answer)?;
         if releases.is_empty() {
-            self.note_no_row(req, &answer);
+            self.no_row(req, &answer)?;
         } else {
             tracing::info!(
                 indexer = %self.def.name,
@@ -155,10 +155,11 @@ impl Session {
         }
     }
 
-    // The tracker answered with no rows: either it genuinely has nothing, or the
-    // definition's row selector no longer matches its markup. Only the body
-    // tells the two apart, so a short one is quoted.
-    fn note_no_row(&self, req: &SearchRequest, answer: &Answer) {
+    // The tracker answered with no rows: either it genuinely has nothing, or its
+    // web server answered in its place, or the definition's row selector no
+    // longer matches its markup. Only the body tells them apart, so a short one
+    // is quoted.
+    fn no_row(&self, req: &SearchRequest, answer: &Answer) -> Result<(), String> {
         // The tracker states that it has nothing, in a newznab `total="0"` header
         // or in the count its definition reads: a warning there cries wolf.
         if declared_empty(&answer.body) || engine::counts_no_result(&self.def, &answer.body) {
@@ -168,7 +169,11 @@ impl Session {
                 bytes = answer.bytes,
                 "the tracker has nothing for this query",
             );
-            return;
+            return Ok(());
+        }
+        if let Some(message) = page_for_feed(&req.response_kind, &answer.body) {
+            self.note_refusal(req, answer.bytes, &message);
+            return Err(message);
         }
         tracing::warn!(
             indexer = %self.def.name,
@@ -178,6 +183,7 @@ impl Session {
             body = %snippet(&answer.body),
             "answered, but no row matched the definition's selectors",
         );
+        Ok(())
     }
 }
 

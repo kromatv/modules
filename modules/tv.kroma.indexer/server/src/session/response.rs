@@ -71,6 +71,23 @@ pub(super) fn refusal(kind: &str, body: &str) -> Option<String> {
     api_error(body)
 }
 
+/// The message for a web page that came where an `xml` feed was asked for: the
+/// error page of the site's web server, or a challenge. Only for a body no row
+/// was read from, as a browser wraps the feed it shows in a page of its own.
+pub(super) fn page_for_feed(kind: &str, body: &str) -> Option<String> {
+    let head = body
+        .trim_start()
+        .trim_start_matches('\u{feff}')
+        .trim_start();
+    let opens_with = |tag: &str| {
+        head.get(..tag.len())
+            .is_some_and(|start| start.eq_ignore_ascii_case(tag))
+    };
+    let is_page = opens_with("<html") || opens_with("<!doctype html");
+    (kind == "xml" && is_page)
+        .then(|| format!("the indexer answered a page, not xml: {}", snippet(body)))
+}
+
 /// The message from a Torznab/Newznab `<error>` document, which a tracker
 /// answers 200 with when it refuses the query (bad key, unknown category, rate
 /// limit). Parsing it as results would silently yield nothing.
@@ -179,6 +196,23 @@ mod response_tests {
             r#"<newznab:response offset="0" total="14"/>"#
         ));
         assert!(!declared_empty(r#"<rss><channel></channel></rss>"#));
+    }
+
+    #[test]
+    fn a_web_page_is_not_a_feed_however_it_opens() {
+        let opened = |head: &str| page_for_feed("xml", &format!("{head}<body>502</body></html>"));
+
+        assert!(opened("<html>").is_some_and(|message| message.ends_with("502</body></html>")));
+        assert!(opened("\u{feff}\n<!DOCTYPE html><html>").is_some());
+        assert!(opened("<HTML lang=\"en\">").is_some());
+    }
+
+    #[test]
+    fn a_feed_or_a_page_that_is_scraped_is_not_a_page_for_a_feed() {
+        assert!(page_for_feed("xml", "<rss><channel/></rss>").is_none());
+        assert!(page_for_feed("xml", "<é").is_none());
+        assert!(page_for_feed("xml", "").is_none());
+        assert!(page_for_feed("html", "<html></html>").is_none());
     }
 
     const CHROME_JSON: &str = r#"<html><head><meta name="color-scheme" content="light dark"><meta charset="utf-8"></head><body><pre>{"results":[{"title":"Big &amp; Bold &lt;2160p&gt;","seeders":3}]}</pre><div class="json-formatter-container"></div></body></html>"#;

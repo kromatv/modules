@@ -33,28 +33,36 @@ fn paced_pool() -> TempPool {
     pool
 }
 
-#[test]
-fn a_tracker_that_answers_429_is_left_alone_by_the_next_instance_too() {
+fn next_allowed_after(definition: &str, answer: &'static [u8], content_type: &'static str) -> i64 {
     let pool = paced_pool();
     let host = DbHost::with_store((*pool).clone());
-    install_definition(&host, "paced-def", PACED_DEF);
-    let base = serve(
-        br#"<error code="429" description="slow down"/>"#,
-        "text/xml",
-    );
-    let row = builtin_row("builtin-429", "paced-def", base);
+    install_definition(&host, "paced-def", definition);
+    let row = builtin_row("builtin-429", "paced-def", serve(answer, content_type));
     let one_instance = admin::build_builtin_session(&host, &pool, &row, None).unwrap();
 
     let outcome = one_instance.search(&port_query(), &[2000]);
 
-    let next_allowed: i64 = pool
-        .query_row(
-            "SELECT next_allowed_at FROM indexer_pace WHERE id = 'builtin-429'",
-            [],
-            |row| row.get(0),
-        )
-        .unwrap();
     assert_eq!(outcome.errors.len(), 1, "{:?}", outcome.errors);
+    let asked = "SELECT next_allowed_at FROM indexer_pace WHERE id = 'builtin-429'";
+    pool.query_row(asked, [], |row| row.get(0)).unwrap()
+}
+
+#[test]
+fn a_tracker_that_answers_429_is_left_alone_by_the_next_instance_too() {
+    let document = br#"<error code="429" description="slow down"/>"#;
+
+    let next_allowed = next_allowed_after(PACED_DEF, document, "text/xml");
+
+    assert!(next_allowed > now_ms() + 50_000);
+}
+
+#[test]
+fn a_feed_whose_web_server_answers_429_with_a_page_is_left_alone_too() {
+    let feed = PACED_DEF.replace("path: /search", "{path: /search, response: {type: xml}}");
+    let page = b"<html><head><title>429 Too Many Requests</title></head><body></body></html>";
+
+    let next_allowed = next_allowed_after(&feed, page, "text/html");
+
     assert!(next_allowed > now_ms() + 50_000);
 }
 
