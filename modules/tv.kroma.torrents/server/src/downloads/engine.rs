@@ -14,7 +14,7 @@ use crate::{RqbitConfig, RqbitEngine};
 const SLOW_START: Duration = Duration::from_secs(30);
 
 use super::gate::{active_proxy_url, vpn_sealed_expected};
-use super::{utp, DownloadManager};
+use super::{held, utp, DownloadManager};
 
 
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
@@ -170,37 +170,59 @@ impl DownloadManager {
     /// `ensure_rqbit` refuses to come back up until re-enabled, so this survives
     /// restarts.
     pub fn disable_embedded(&self) {
-        let mut held = Vec::new();
-        if let Ok(conn) = self.core().get() {
-            if let Ok(rows) = db::active_downloads(&conn) {
-                drop(conn);
-                for row in rows {
-                    if row.client_id == db::EMBEDDED_CLIENT_ID && row.status != "paused" {
-                        let _ = db::set_download_status(self.core(), &row.id, "paused", None);
-                        held.push(row.id);
-                    }
-                }
-            }
+        let running = self.embedded_not_paused();
+        if !running.is_empty() {
+            held::hold(&self.state_dir, &running);
         }
-        *self.paused_by_disable.lock().unwrap() = held;
+        for id in &running {
+            let _ = db::set_download_status(self.core(), id, "paused", None);
+        }
         self.stop_rqbit();
-        tracing::warn!("embedded engine disabled: session stopped, downloads paused");
+        tracing::info!(
+            paused = running.len(),
+            "embedded engine stopped, its downloads wait for it"
+        );
+    }
+
+    fn embedded_not_paused(&self) -> Vec<String> {
+        let Ok(conn) = self.core().get() else {
+            return Vec::new();
+        };
+        let rows = db::active_downloads(&conn).unwrap_or_default();
+        rows.into_iter()
+            .filter(|row| row.client_id == db::EMBEDDED_CLIENT_ID && row.status != "paused")
+            .map(|row| row.id)
+            .collect()
     }
 
     /// The caller must have restarted the helper first. A row that had not reached
-    /// the engine yet goes back to the queue, where the monitor adds it.
+    /// the engine yet goes back to the queue, where the monitor adds it. Does
+    /// nothing while the embedded client is turned off.
     pub fn resume_after_enable(&self) {
-        let held = std::mem::take(&mut *self.paused_by_disable.lock().unwrap());
-        for id in held {
-            let never_added = self
-                .core()
-                .get()
-                .ok()
-                .and_then(|c| db::get_download(&c, &id).ok().flatten())
-                .is_some_and(|row| row.never_reached_an_engine());
-            let status = if never_added { "queued" } else { "downloading" };
-            let _ = db::set_download_status(self.core(), &id, status, None);
+        if self.turned_off() {
+            return;
         }
+        for id in held::held(&self.state_dir) {
+            self.let_go_on(&id);
+        }
+        held::release(&self.state_dir);
+    }
+
+    fn let_go_on(&self, id: &str) {
+        let row = self
+            .core()
+            .get()
+            .ok()
+            .and_then(|c| db::get_download(&c, id).ok().flatten());
+        let Some(row) = row.filter(|row| row.status == "paused") else {
+            return;
+        };
+        let status = if row.never_reached_an_engine() {
+            "queued"
+        } else {
+            "downloading"
+        };
+        let _ = db::set_download_status(self.core(), id, status, None);
     }
 }
 
