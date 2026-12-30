@@ -62,3 +62,40 @@ fn an_answer_with_no_row_is_an_empty_result_and_no_error() {
     assert!(outcome.releases.is_empty());
     assert!(outcome.errors.is_empty(), "{:?}", outcome.errors);
 }
+
+const TOO_MANY: &str = "<html>\n<head><title>429 Too Many Requests</title></head>\n<body><center><h1>429 Too Many Requests</h1></center></body>\n</html>";
+
+#[test]
+fn a_page_where_a_feed_was_asked_for_is_a_refusal_and_not_an_empty_result() {
+    let outcome = searched("xml", &[("GET /a", TOO_MANY), ("POST /b", ITEM)]);
+
+    assert_eq!(outcome.releases.len(), 1);
+    assert_eq!(outcome.errors.len(), 1, "{:?}", outcome.errors);
+    assert!(
+        outcome.errors[0].starts_with("Demo: the indexer answered a page, not xml: "),
+        "{:?}",
+        outcome.errors
+    );
+}
+
+#[test]
+fn a_feed_a_browser_wrapped_in_a_page_is_still_read() {
+    const WRAPPED: &str = "<html><body><div><rss><item><title>Dune</title><guid>1</guid></item></rss></div></body></html>";
+    const EMPTY: &str = r#"<html><body><div><rss><newznab:response offset="0" total="0"/></rss></div></body></html>"#;
+
+    let outcome = searched("xml", &[("GET /a", WRAPPED), ("POST /b", EMPTY)]);
+
+    assert_eq!(outcome.releases.len(), 1);
+    assert!(outcome.errors.is_empty(), "{:?}", outcome.errors);
+}
+
+#[test]
+fn a_scraped_page_with_no_row_is_an_empty_result() {
+    let outcome = searched(
+        "html",
+        &[("GET /a", TOO_MANY), ("POST /b", "<html></html>")],
+    );
+
+    assert!(outcome.releases.is_empty());
+    assert!(outcome.errors.is_empty(), "{:?}", outcome.errors);
+}
