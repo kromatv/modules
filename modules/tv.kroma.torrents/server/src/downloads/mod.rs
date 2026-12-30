@@ -31,6 +31,7 @@ pub(crate) mod fake_engine;
 mod fetch;
 mod gate;
 mod grab;
+mod held;
 mod ledger;
 pub mod matching;
 mod now;
@@ -61,7 +62,6 @@ pub struct DownloadManager {
     vpn_fail_streak: AtomicU32,
     vpn_status: Mutex<Option<VpnStatusView>>,
     paused_by_killswitch: Mutex<Vec<String>>,
-    paused_by_disable: Mutex<Vec<String>>,
     observed: Mutex<throughput::Observed>,
     shown: now::Shown,
     watching: Mutex<watching::Watching>,
@@ -103,7 +103,6 @@ impl DownloadManager {
             vpn_fail_streak: AtomicU32::new(0),
             vpn_status: Mutex::new(None),
             paused_by_killswitch: Mutex::new(Vec::new()),
-            paused_by_disable: Mutex::new(Vec::new()),
             observed: Mutex::default(),
             shown: now::Shown::default(),
             watching: Mutex::default(),

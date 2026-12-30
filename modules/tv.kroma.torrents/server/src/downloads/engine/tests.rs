@@ -178,6 +178,102 @@ fn a_row_that_never_reached_the_engine_goes_back_to_the_queue_after_a_disable() 
     );
 }
 
+fn status_of(manager: &DownloadManager, id: &str) -> String {
+    let conn = manager.core().get().unwrap();
+    db::get_download(&conn, id).unwrap().unwrap().status
+}
+
+fn switch_embedded_client(manager: &DownloadManager, enabled: bool) {
+    let changes = db::ClientChanges {
+        enabled: Some(enabled),
+        ..Default::default()
+    };
+    db::update_download_client(manager.store(), db::EMBEDDED_CLIENT_ID, &changes).unwrap();
+}
+
+#[test]
+fn a_download_that_waited_when_the_server_stopped_waits_again_once_it_is_back() {
+    let queued = db::test_support::download("q1", "queued", 1);
+    let host = host_over("engine-restart", &[queued, added("d1")]);
+    restarted(&host).disable_embedded();
+
+    let back = restarted(&host);
+    back.resume_after_enable();
+
+    assert_eq!(status_of(&back, "q1"), "queued");
+    assert_eq!(status_of(&back, "d1"), "downloading");
+}
+
+#[test]
+fn a_server_stopped_again_before_its_engine_is_up_still_lets_the_downloads_go_on_later() {
+    let queued = db::test_support::download("q1", "queued", 1);
+    let host = host_over("engine-restart-twice", &[queued]);
+    restarted(&host).disable_embedded();
+    restarted(&host).disable_embedded();
+
+    let back = restarted(&host);
+    back.resume_after_enable();
+
+    assert_eq!(status_of(&back, "q1"), "queued");
+}
+
+#[test]
+fn a_download_someone_paused_stays_paused_after_a_restart() {
+    let paused = db::test_support::download("p1", "paused", 1);
+    let host = host_over("engine-restart-paused", &[paused]);
+    restarted(&host).disable_embedded();
+
+    let back = restarted(&host);
+    back.resume_after_enable();
+
+    assert_eq!(status_of(&back, "p1"), "paused");
+}
+
+#[test]
+fn a_download_paused_by_hand_after_the_restart_stays_so_at_the_next_one() {
+    let host = host_over("engine-restart-by-hand", &[added("d1")]);
+    restarted(&host).disable_embedded();
+    let back = restarted(&host);
+    back.resume_after_enable();
+    db::set_download_status(back.core(), "d1", "paused", None).unwrap();
+    back.disable_embedded();
+
+    let again = restarted(&host);
+    again.resume_after_enable();
+
+    assert_eq!(status_of(&again, "d1"), "paused");
+}
+
+#[test]
+fn a_download_that_ended_meanwhile_is_not_started_again() {
+    let host = host_over("engine-restart-ended", &[added("d1")]);
+    restarted(&host).disable_embedded();
+    let back = restarted(&host);
+    db::set_download_status(back.core(), "d1", "failed", None).unwrap();
+
+    back.resume_after_enable();
+
+    assert_eq!(status_of(&back, "d1"), "failed");
+}
+
+#[test]
+fn while_the_embedded_client_is_turned_off_a_restart_leaves_its_downloads_paused() {
+    let queued = db::test_support::download("q1", "queued", 1);
+    let host = host_over("engine-restart-off", &[queued]);
+    let manager = restarted(&host);
+    switch_embedded_client(&manager, false);
+    manager.disable_embedded();
+
+    let back = restarted(&host);
+    back.resume_after_enable();
+    let while_off = status_of(&back, "q1");
+    switch_embedded_client(&back, true);
+    back.resume_after_enable();
+
+    assert_eq!(while_off, "paused");
+    assert_eq!(status_of(&back, "q1"), "queued");
+}
+
 fn shown(manager: &DownloadManager) -> QueueNow {
     db::queue_now(manager.store()).unwrap()
 }
