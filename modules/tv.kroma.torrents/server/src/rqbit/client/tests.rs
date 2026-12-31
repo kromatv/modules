@@ -104,6 +104,18 @@ fn a_status_carries_progress_speed_peers_and_files() {
 }
 
 #[test]
+fn what_the_engine_has_checked_of_a_torrent_is_not_what_it_received() {
+    let status = status_when(
+        r#"{"state":"initializing","progress_bytes":100,"total_bytes":100,"finished":false}"#,
+    );
+
+    assert_eq!(status.state, TorrentState::Queued);
+    assert_eq!(status.progress, 0.0);
+    assert_eq!(status.lifetime_downloaded_bytes, 0);
+    assert_eq!(status.size_bytes, 100);
+}
+
+#[test]
 fn a_torrent_with_no_length_yet_is_at_no_progress_rather_than_a_division_by_zero() {
     let status = status_when(r#"{"state":"initializing","progress_bytes":0,"total_bytes":0}"#);
 

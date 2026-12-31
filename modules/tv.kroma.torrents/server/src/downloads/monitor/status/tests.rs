@@ -86,7 +86,15 @@ fn a_download_the_client_gave_up_on_is_failed_not_finished() {
 }
 
 #[test]
-fn a_torrent_at_full_progress_is_finished_whatever_it_calls_itself() {
+fn a_torrent_whose_files_are_being_checked_is_not_finished_however_far_the_check_is() {
+    let checked = status(TorrentState::Queued, 1.0);
+
+    assert!(!is_finished("torrent", &checked));
+    assert_eq!(ledger_status(&checked, false), "queued");
+}
+
+#[test]
+fn a_torrent_at_full_progress_is_finished_once_it_is_running() {
     assert!(is_finished("torrent", &status(TorrentState::Downloading, 1.0)));
     assert!(is_finished("", &status(TorrentState::Downloading, 1.0)));
     assert!(is_finished("torrent", &status(TorrentState::Seeding, 0.2)));

@@ -6,9 +6,10 @@ use super::RqbitEngine;
 use super::adding::StillAdding;
 use super::api::AddOptions;
 use super::retries::{self, Unresolved};
-use super::wire::{Added, Listed};
+use super::wire::{Added, Listed, Stats};
 use crate::{AddTorrentReq, DownloadClient, TorrentState, TorrentStatus};
 
+const CHECKING: &str = "initializing";
 const CURL_TIMED_OUT: &str = "curl exit 28";
 const NOT_LISTED_BEHIND_THE_VPN: &str = "no peer reached through the VPN had this torrent's \
     file list yet; it can still be added, and its download keeps looking for peers";
@@ -36,11 +37,19 @@ fn state_of(listed: &Listed) -> TorrentState {
     }
 }
 
+fn received_bytes(stats: &Stats) -> u64 {
+    match stats.state.as_str() {
+        CHECKING => 0,
+        _ => stats.progress_bytes,
+    }
+}
+
 fn status_of(listed: &Listed, files: Vec<String>) -> TorrentStatus {
     let stats = listed.stats.clone().unwrap_or_default();
     let live = stats.live.clone().unwrap_or_default();
+    let received = received_bytes(&stats);
     let progress = if stats.total_bytes > 0 {
-        stats.progress_bytes as f64 / stats.total_bytes as f64
+        received as f64 / stats.total_bytes as f64
     } else {
         0.0
     };
@@ -58,7 +67,7 @@ fn status_of(listed: &Listed, files: Vec<String>) -> TorrentStatus {
         save_path: None,
         files,
         error: stats.error,
-        lifetime_downloaded_bytes: stats.progress_bytes,
+        lifetime_downloaded_bytes: received,
         lifetime_uploaded_bytes: stats.uploaded_bytes,
     }
 }
