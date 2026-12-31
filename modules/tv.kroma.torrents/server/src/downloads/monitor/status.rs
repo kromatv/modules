@@ -130,10 +130,10 @@ fn progress_event(row: &db::DownloadRow, status: &crate::TorrentStatus, state: &
 }
 
 pub(super) fn is_finished(protocol: &str, status: &crate::TorrentStatus) -> bool {
-    use crate::TorrentState::{Completed, Failed, Processing, Seeding};
+    use crate::TorrentState::{Completed, Failed, Processing, Queued, Seeding};
     match status.state {
         Completed | Seeding => true,
-        Processing | Failed => false,
+        Processing | Failed | Queued => false,
         _ => crate::engine::protocol_or_torrent(protocol) == crate::engine::TORRENT && status.progress >= 1.0,
     }
 }
